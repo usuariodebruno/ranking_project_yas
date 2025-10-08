@@ -1,0 +1,10 @@
+# Ambientes Virtuais
+.venv/
+
+# Arquivos de Credenciais e Segredos
+credentials.json
+*.sqlite3
+
+# Arquivos do Python
+__pycache__/
+*.pyc
