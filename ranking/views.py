@@ -7,6 +7,7 @@ import os
 import pandas as pd
 import io
 from django.core.cache import cache # Importe o cache
+from django.utils import timezone # Adicione este import
 
 def get_ranking_data():
     """
@@ -101,20 +102,27 @@ def ranking_view(request):
     """
     Renderiza a página de ranking, utilizando cache.
     """
-    # Tenta pegar os dados do cache primeiro
-    ranking_data = cache.get('ranking_data')
+    # Tenta pegar o dicionário completo do cache
+    ranking_info = cache.get('ranking_info')
+    
+    ranking_data = None
+    last_updated = None
 
     # Se os dados não estiverem no cache (for a primeira vez ou o cache expirou)
-    if not ranking_data:
-        print("Cache vazio. Buscando dados da planilha...")
-        # Busca os dados da planilha
+    if not ranking_info:
         ranking_data = get_ranking_data()
-        # Guarda os dados no cache por 7200 segundos (2 horas)
-        cache.set('ranking_data', ranking_data, 7200)
+        # Apenas continue se get_ranking_data retornou dados
+        if ranking_data is not None:
+            last_updated = timezone.now()
+            # Salva um dicionário com os dados e a data no cache
+            cache.set('ranking_info', {'data': ranking_data, 'updated_at': last_updated}, 7200)
     else:
-        print("Dados servidos a partir do cache.")
+        # Se estiver no cache, extrai os dados e a data
+        ranking_data = ranking_info.get('data')
+        last_updated = ranking_info.get('updated_at')
 
     context = {
-        'ranking': ranking_data
+        'ranking': ranking_data,
+        'last_updated': last_updated  # Passa a data para o template
     }
     return render(request, 'ranking/index.html', context)

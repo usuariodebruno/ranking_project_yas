@@ -13,13 +13,17 @@
     <link rel="stylesheet" href="{% static 'ranking/style.css' %}">
   </head>
   <body>
-    <img src="{% static 'ranking/images/marca_dagua.png' %}" alt="" class="watermark">
     <div class="container my-5">
         <header class="text-center mb-5">
             <div class="logo-container mb-4">
                 <img src="{% static 'ranking/images/base.png' %}" alt="Destrava 21 Logo" class="logo-image">
             </div>
             <h4 class="text-muted">Ranking Geral</h4>
+            {% if last_updated %}
+                <p class="text-muted small mb-0">
+                    Última atualização: {{ last_updated|date:"d/m/Y à\s H:i" }}
+                </p>
+            {% endif %}
         </header>
         
         {% if ranking %}
@@ -73,15 +77,13 @@
         {% else %}
             <p class="text-center">Nenhum dado no ranking para exibir.</p>
         {% endif %}
+
+        <footer class="mt-5 py-4 text-center text-muted border-top">
+            <p class="mb-0 small">
+                Destrava21 © Todos os direitos reservados <br> <a href="https://www.instagram.com/yasminaraujonutri/" target="_blank" rel="noopener noreferrer" class="link-light text-decoration-underline">YASMIN ARAUJO</a> · CRN:44160 <br> Developer by <a href="https://github.com/usuariodebruno" target="_blank" rel="noopener noreferrer" class="link-light text-decoration-underline">Bruno Almeida</a>
+            </p>
+        </footer>
     </div>
-
-    <footer class="mt-5 py-4 text-center text-muted border-top">
-        <p class="mb-0 small">
-            Destrava21 © Todos os direitos reservados | <a href="https://www.instagram.com/yasminaraujonutri/" target="_blank" rel="noopener noreferrer" class="link-light text-decoration-underline">YASMIN ARAUJO</a> · CRN:44160 <br> Developer by <a href="https://github.com/usuariodebruno" target="_blank" rel="noopener noreferrer" class="link-light text-decoration-underline">Bruno Almeida</a>
-        </p>
-    </footer>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
-</html>
 </html>
