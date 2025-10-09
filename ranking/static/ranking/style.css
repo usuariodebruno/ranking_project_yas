@@ -319,12 +319,13 @@ a {
 }
 
 .collapse-details ul {
-    padding-left: 1.5rem;
+    list-style-type: none; /* Remove os marcadores (bullet points) */
+    padding-left: 0;       /* Remove o recuo da lista */
     margin-bottom: 0;
 }
 
 .collapse-details li {
-    padding: 2px 0;
+    padding: 4px 0; /* Aumenta o espaçamento vertical entre os itens */
     font-weight: 400;
 }
 
