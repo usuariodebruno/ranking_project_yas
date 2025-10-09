@@ -368,6 +368,18 @@ a {
     border-color: var(--cor-borda);
 }
 
+/* Watermark */
+.watermark {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    max-width: 250px;
+    opacity: 0.09;
+    z-index: -1;
+    pointer-events: none;
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
     .logo-image {
