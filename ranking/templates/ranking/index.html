@@ -13,6 +13,10 @@
     <link rel="stylesheet" href="{% static 'ranking/style.css' %}">
   </head>
   <body>
+    <div class="watermark">
+        <img src="{% static 'ranking/images/marca_dagua.png' %}" alt="Marca d'água Destrava 21">
+    </div>
+
     <div class="container my-5">
         <header class="text-center mb-5">
             <div class="logo-container mb-4">
@@ -57,8 +61,8 @@
                                                 <strong>Detalhes da Pontuação:</strong>
                                                 <ul>
                                                     <li>✅ Metas Fixas: {{ item.metas_fixas }}</li>
-                                                    <li>🗓️ Diários: {{ item.diarios }}</li>
-                                                    <li>⚡ Relâmpagos: {{ item.relampagos }}</li>
+                                                    <li>🗓️ Metas Diárias: {{ item.diarios }}</li>
+                                                    <li>⚡ Desafios Relâmpagos: {{ item.relampagos }}</li>
                                                 </ul>
                                             </div>
                                         </div>
