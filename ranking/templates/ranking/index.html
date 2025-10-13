@@ -25,7 +25,7 @@
             <h4 class="text-muted">Ranking Geral</h4>
             {% if last_updated %}
                 <p class="text-muted small mb-0">
-                    Última atualização: {{ last_updated|date:"d/m/Y à\s H:i" }}
+                    Última consulta à planilha: {{ last_updated|date:"d/m/Y à\s H:i" }}
                 </p>
             {% endif %}
         </header>
@@ -63,6 +63,7 @@
                                                     <li>✅ Metas Fixas: {{ item.metas_fixas }}</li>
                                                     <li>🗓️ Metas Diárias: {{ item.diarios }}</li>
                                                     <li>⚡ Desafios Relâmpagos: {{ item.relampagos }}</li>
+                                                    <li>⭐ Pontuação Extra: {{ item.pontos_extra }}</li>
                                                 </ul>
                                             </div>
                                         </div>
