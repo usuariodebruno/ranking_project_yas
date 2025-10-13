@@ -52,16 +52,16 @@ def get_ranking_data():
         file_content.seek(0) # Volta para o início do "arquivo" em memória
 
         # Lê o arquivo Excel com pandas, especificando a aba e as colunas
-        # Colunas B, C, D, F, G
+        # Colunas B, C, D, F, G, H
         df = pd.read_excel(
             file_content, 
             sheet_name="Ranking Geral", 
-            usecols="B:D,F:G", 
+            usecols="B:D,F:H", 
             header=0 # A primeira linha é o cabeçalho
         )
         
         # Renomeia as colunas para nomes mais fáceis de usar
-        df.columns = ['metas_fixas', 'diarios', 'relampagos', 'nome', 'pontos']
+        df.columns = ['metas_fixas', 'diarios', 'relampagos', 'nome', 'pontos', 'pontos_extra']
         
         # Remove linhas onde 'nome' ou 'pontos' são nulos
         df.dropna(subset=['nome', 'pontos'], inplace=True)
@@ -71,6 +71,7 @@ def get_ranking_data():
         df['metas_fixas'] = pd.to_numeric(df['metas_fixas'], errors='coerce').fillna(0).astype(int)
         df['diarios'] = pd.to_numeric(df['diarios'], errors='coerce').fillna(0).astype(int)
         df['relampagos'] = pd.to_numeric(df['relampagos'], errors='coerce').fillna(0).astype(int)
+        df['pontos_extra'] = pd.to_numeric(df['pontos_extra'], errors='coerce').fillna(0).astype(int)
 
         # Ordena os dados e converte para o formato de dicionário
         ranking_data = df.sort_values(by='pontos', ascending=False).to_dict('records')
