@@ -22,14 +22,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 # É ALTAMENTE RECOMENDÁVEL mover esta chave para uma variável de ambiente no PythonAnywhere
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-2t4&tuu_e51j^!pu)953t-x+)gpk!s)^lkk#utw8g+4lk=-!#$')
 
-# SECURITY WARNING: don't run with debug turned on in production!
 # Mude para False em produção
 DEBUG = False
 
 # Adicione o endereço do seu site no PythonAnywhere
-ALLOWED_HOSTS = ['brxnxc.pythonanywhere.com']
+ALLOWED_HOSTS = ['destrava21.pythonanywhere.com']
 
 
 # Application definition
@@ -109,9 +108,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'pt-br'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Sao_Paulo'
 
 USE_I18N = True
 
