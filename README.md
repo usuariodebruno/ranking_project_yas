@@ -130,7 +130,33 @@ STORAGES = {
     - Instale as dependências: `pip install -r requirements.txt`
 3.  **Na aba "Web":**
     - Crie uma nova "Web App" com configuração **Manual** e Python 3.12.
-    - Configure o **arquivo WSGI** com os caminhos corretos para seu projeto e ambiente virtual.
+    - **Configure o arquivo WSGI:** Na seção "Code", clique no link do arquivo WSGI (ex: `/var/www/seu-usuario_pythonanywhere_com_wsgi.py`) e substitua todo o conteúdo pelo código abaixo:
+      ```python
+      # WSGI Configuration
+
+      import os
+      import sys
+
+      # Adiciona o caminho do projeto ao Python Path
+      # Substitua 'seu-usuario' e 'seu-repositorio' pelos seus nomes
+      path = '/home/seu-usuario/seu-repositorio'
+      if path not in sys.path:
+          sys.path.insert(0, path)
+
+      # Ativa o ambiente virtual
+      # Substitua 'seu-usuario' e 'meu-app-venv' pelos seus nomes
+      activate_this = '/home/seu-usuario/.virtualenvs/meu-app-venv/bin/activate_this.py'
+      with open(activate_this) as f:
+          code = compile(f.read(), activate_this, 'exec')
+          exec(code, dict(__file__=activate_this))
+
+      # Define o arquivo de settings do Django
+      os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings'
+
+      # Inicia a aplicação WSGI
+      from django.core.wsgi import get_wsgi_application
+      application = get_wsgi_application()
+      ```
     - Na seção **"Environment variables"**, crie a variável `DJANGO_SECRET_KEY` e cole sua chave secreta.
 4.  **Na aba "Files":**
     - Faça o upload do seu arquivo `credentials.json` para a pasta raiz do projeto.
@@ -139,3 +165,42 @@ STORAGES = {
 6.  **De volta à aba "Web":**
     - Mapeie a URL `/static/` para o diretório `/home/seu-usuario/seu-repositorio/staticfiles`.
     - Clique no botão verde **"Reload"** para aplicar as alterações.
+
+## ⚠️ Solução de Problemas Comuns no Deploy (PythonAnywhere)
+
+Durante o deploy, você pode encontrar alguns erros. Aqui estão as soluções para os mais comuns:
+
+### Erro: `ModuleNotFoundError: No module named 'whitenoise'` (ou outro pacote)
+
+-   **Causa:** Você está tentando executar um comando (`python manage.py collectstatic`, por exemplo) fora do ambiente virtual do projeto.
+-   **Solução:** Ative o ambiente virtual antes de executar o comando.
+    ```bash
+    workon meu-app-venv  # Substitua 'meu-app-venv' pelo nome do seu ambiente
+    python manage.py collectstatic
+    ```
+
+### Erro: `OSError: [Errno 122] Disk quota exceeded`
+
+-   **Causa:** O espaço em disco da sua conta gratuita (512MB) esgotou durante a instalação dos pacotes.
+-   **Solução:** Libere espaço removendo caches e ambientes virtuais antigos. Execute os comandos no Bash Console:
+    1.  Limpar cache do `pip`:
+        ```bash
+        pip cache purge
+        ```
+    2.  Remover cache geral do sistema:
+        ```bash
+        rm -rf ~/.cache
+        ```
+    3.  Remover ambientes virtuais antigos que não estão em uso:
+        ```bash
+        # Primeiro, liste os ambientes para ver quais existem
+        lsvirtualenv
+        # Depois, remova o que não for mais usar
+        rmvirtualenv nome_do_ambiente_antigo
+        ```
+
+### Erro: `Something went wrong :-(` (Erro 500)
+
+-   **Causa:** Este é um erro genérico. Verifique o **Error Log** na aba "Web" do PythonAnywhere para encontrar a causa específica.
+-   **Causa Comum:** `FileNotFoundError: ... activate_this.py`. Isso acontece se você recriou seu ambiente virtual e o arquivo de configuração WSGI ainda aponta para o nome do ambiente antigo que foi deletado.
+-   **Solução:** Edite o **arquivo de configuração WSGI** na aba "Web" e atualize o caminho para o nome do seu novo ambiente virtual (ex: de `meu-app-venv` para `.venv`).
